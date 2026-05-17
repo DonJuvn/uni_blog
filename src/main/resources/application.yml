@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: uni-vector
+  profiles:
+    active: dev
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+
+jwt:
+  secret: ${JWT_SECRET:change-me-to-a-very-long-random-secret-key-in-production}
+  access-expiration: ${JWT_ACCESS_EXPIRATION:900000}
+  refresh-expiration: ${JWT_REFRESH_EXPIRATION:2592000000}
+
+rate-limit:
+  auth:
+    capacity: ${RATE_LIMIT_AUTH_CAPACITY:5}
+    refill-period: ${RATE_LIMIT_AUTH_REFILL_PERIOD:10m}
+    refill-amount: ${RATE_LIMIT_AUTH_REFILL_AMOUNT:5}
+
+minio:
+  endpoint: http://localhost:${MINIO_API_PORT:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin123}
+  bucket: uniblog
+
+springdoc:
+  api-docs:
+    path: /api/docs
+  swagger-ui:
+    path: /api/docs/swagger-ui.html
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
